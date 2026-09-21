@@ -1917,7 +1917,7 @@ GameObject:
   - component: {fileID: 3849205041736059348}
   - component: {fileID: 7888870423227802977}
   - component: {fileID: 1113369256212864554}
-  - component: {fileID: 7172383818360702816}
+  - component: {fileID: 8098262152689700143}
   m_Layer: 8
   m_Name: Robot
   m_TagString: Player
@@ -2199,7 +2199,7 @@ MonoBehaviour:
   yThreshold: -5
   vCam: {fileID: 6712355593683709296}
   respawnSound: {fileID: 8300000, guid: 55462452cb80442b6acf85f10b161e13, type: 3}
---- !u!114 &7172383818360702816
+--- !u!114 &8098262152689700143
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2208,9 +2208,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 5633379113638269974}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e53a669310f8db4796b082490ee9542, type: 3}
+  m_Script: {fileID: 11500000, guid: b1a20a70782e8b74b8c69bff123715ea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteract
+  m_EditorClassIdentifier: Assembly-CSharp::ClasseGerenciadora
 --- !u!1 &5744773588333972899
 GameObject:
   m_ObjectHideFlags: 0
