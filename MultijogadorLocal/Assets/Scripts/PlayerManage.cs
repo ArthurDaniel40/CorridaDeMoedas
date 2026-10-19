@@ -1,17 +1,31 @@
-using System;
+
 using UnityEngine;
+using System;
+using System.Collections.Generic;
 
-public static class PlayerobserverManage
+public class PlayerobserverManage : MonoBehaviour
 {
-    public static event Action<int> Vida;
     public static event Action<int> MoedasAtualizadas;
+    public static event Action<int> MoedaColetada;
 
-    public static void EnviarAtualizacaoDeMoedas(int minhasMoedas)
+    private static readonly Dictionary<int, int> moedasPorJogador =
+        new Dictionary<int, int>();
+
+    public static void RegistrarMoeda(int idJogador)
     {
-        MoedasAtualizadas?.Invoke(minhasMoedas);
+        if (!moedasPorJogador.ContainsKey(idJogador))
+            moedasPorJogador[idJogador] = 0;
+
+        moedasPorJogador[idJogador]++;
+
+        MoedasAtualizadas?.Invoke(moedasPorJogador[idJogador]);
+        MoedaColetada?.Invoke(idJogador);
     }
-    public static void EnviarAtualizacaoDeVidas(int VidasAtualizadas)
+
+    public static int ObterMoedas(int idJogador)
     {
-        Vida?.Invoke(VidasAtualizadas);
+        return moedasPorJogador.TryGetValue(idJogador, out int moedas)
+            ? moedas
+            : 0;
     }
 }

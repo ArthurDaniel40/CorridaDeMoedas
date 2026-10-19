@@ -1,28 +1,31 @@
-using System;
-using Unity.Tutorials.Core.Editor;
 using UnityEngine;
-using UnityEngine.EventSystems;
+using StarterAssets;
 
 public class ClasseGerenciadora : MonoBehaviour
 {
-    public static int VidasAtualizadas;
-    public static int minhasMoedas = 0;
-    // public bool EmColisao;
-    //public static event Action OnMoedaColetada;
-    //  public void TocouNaMoeda()
-    // {
-    //    OnMoedaColetada?.Invoke();
-    // }
+    private ThirdPersonController jogador;
 
-    private void OnTriggerEnter(Collider OutroObjeto)
+    private void Awake()
     {
-        if (OutroObjeto.tag == "Moeda")
+        jogador = GetComponentInParent<ThirdPersonController>();
+    }
+
+    private void OnTriggerEnter(Collider outroObjeto)
+    {
+        if (!outroObjeto.CompareTag("Moeda"))
+            return;
+
+        if (jogador == null)
         {
-            minhasMoedas++;
-           
-            PlayerobserverManage.EnviarAtualizacaoDeMoedas(minhasMoedas);
-           
-            Destroy(OutroObjeto.gameObject);
+            Debug.LogError(
+                "ThirdPersonController não encontrado!", this);
+            return;
         }
+
+        Debug.Log("Moeda coletada pelo jogador: " + jogador.PlayerId);
+
+        jogador.AumentarVelocidade();
+
+        Destroy(outroObjeto.gameObject);
     }
 }

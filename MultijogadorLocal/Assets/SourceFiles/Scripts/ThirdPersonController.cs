@@ -427,7 +427,32 @@ public bool IsRespawning { get; set; } = false;
 
     Debug.Log($"Camera Yaw reset to {targetYaw} degrees.");
 }
-    }
 
-    
+     
+        private void OnEnable()
+        {
+            PlayerobserverManage.MoedaColetada += AumentarVelocidade;
+        }
+
+        private void OnDisable()
+        {
+            PlayerobserverManage.MoedaColetada -= AumentarVelocidade;
+        }
+
+       
+        public int PlayerId { get; private set; }
+
+        public void DefinirPlayerID(int id)
+        {
+            PlayerId = id;
+        }
+
+        public void AumentarVelocidade()
+        {
+            MoveSpeed += 1f;
+            Debug.Log($"Jogador {PlayerId}: velocidade = {MoveSpeed}");
+        }
+
+    }
+  
 }

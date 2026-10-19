@@ -1,14 +1,27 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using StarterAssets;
 
 public class PlayerInteract : MonoBehaviour
 {
-  private void OnTriggerEnter(Collider other)
-  {
-    if (other.CompareTag("Moeda"))
+    private ThirdPersonController jogador;
+
+    private void Awake()
     {
-      Event ColetouMoeda  = new Event();
-      Debug.Log("Pegou a moeda");
+        jogador = GetComponentInParent<ThirdPersonController>();
     }
-  }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!other.CompareTag("Moeda"))
+            return;
+
+        if (jogador == null)
+        {
+            Debug.LogError("Controlador do jogador não encontrado.", this);
+            return;
+        }
+
+        jogador.AumentarVelocidade();
+        Destroy(other.gameObject);
+    }
 }
