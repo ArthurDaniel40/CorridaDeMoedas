@@ -13,15 +13,18 @@ public class PlayerInteract : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Moeda"))
-            return;
-
-        if (jogador == null)
         {
-            Debug.LogError("Controlador do jogador não encontrado.", this);
             return;
         }
 
-        jogador.AumentarVelocidade();
+        if (jogador == null)
+        {
+            Debug.LogError("ThirdPersonController não encontrado no jogador.", this);
+            return;
+        }
+
+        Debug.Log($"Coleta detectada pelo robô com ID {jogador.PlayerId}");
+        PlayerobserverManage.RegistrarMoeda(jogador.PlayerId);
         Destroy(other.gameObject);
     }
 }

@@ -45,6 +45,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "Empurrar",
+                    "type": "Button",
+                    "id": "8385db2e-5024-4814-ab86-8c8af62a3bd8",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -254,6 +264,28 @@
                     "processors": "",
                     "groups": ";Jogador2",
                     "action": "Sprint",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "67a29f7a-c4bd-44a7-a9dc-8a1ce122ebcc",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Jogador1",
+                    "action": "Empurrar",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d1070639-2a2c-4d41-8019-3072c620ca50",
+                    "path": "<Keyboard>/numpad1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Jogador2",
+                    "action": "Empurrar",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

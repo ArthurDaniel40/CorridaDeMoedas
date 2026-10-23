@@ -26,6 +26,8 @@ public class ClasseGerenciadora : MonoBehaviour
 
         jogador.AumentarVelocidade();
 
+        
+        PlayerobserverManage.RegistrarMoeda(jogador.PlayerId);
         Destroy(outroObjeto.gameObject);
     }
 }

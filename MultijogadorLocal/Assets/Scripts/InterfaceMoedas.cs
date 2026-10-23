@@ -1,10 +1,11 @@
 using UnityEngine;
-using System;
 using TMPro;
 
-public class InterfaceMoedas : MonoBehaviour
+public class InterfaceMoeda : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI textoDeMoedas;
+    [SerializeField] private int idJogador = 1;
+
     private void OnEnable()
     {
         PlayerobserverManage.MoedasAtualizadas += AtualizarTexto;
@@ -15,12 +16,32 @@ public class InterfaceMoedas : MonoBehaviour
         PlayerobserverManage.MoedasAtualizadas -= AtualizarTexto;
     }
 
-    private void AtualizarTexto(int minhasMoedas)
+    private void Start()
     {
-        if (textoDeMoedas != null)
+        AtualizarTexto(
+            idJogador,
+            PlayerobserverManage.ObterMoedas(idJogador)
+        );
+    }
+
+    private void AtualizarTexto(int idAtualizado, int quantidade)
+    {
+        if (idAtualizado != idJogador)
+            return;
+
+        if (textoDeMoedas == null)
         {
-            textoDeMoedas.text = "Moedas: " + minhasMoedas.ToString();
+            Debug.LogError(
+                $"O texto de moedas do jogador {idJogador} não foi atribuído!",
+                this
+            );
+            return;
         }
-        Debug.Log("pegou uma moeda" + minhasMoedas);
+
+        textoDeMoedas.text = "Moedas: " + quantidade;
+
+        Debug.Log(
+            $"Interface do jogador {idJogador} atualizada: {quantidade}"
+        );
     }
 }

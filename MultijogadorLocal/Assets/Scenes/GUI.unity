@@ -170,7 +170,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1abdd14da88b2c74db3e1d4bf3dfe7ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceMoedas
-  textoDeMoedas: {fileID: 722736033}
+  textoDeMoedas: {fileID: 0}
+  idJogador: 1
 --- !u!114 &339697383
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220,8 +221,9 @@ GameObject:
   - component: {fileID: 722736032}
   - component: {fileID: 722736034}
   - component: {fileID: 722736033}
+  - component: {fileID: 722736035}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: TextoJogador1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -346,6 +348,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 722736031}
   m_CullTransparentMesh: 1
+--- !u!114 &722736035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722736031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7779e86ed88f41d4aa100479394bf9be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InterfaceMoedas
+  textoDeMoedas: {fileID: 722736033}
+  idJogador: 1
 --- !u!1001 &1516641246
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -361,6 +377,10 @@ PrefabInstance:
     - target: {fileID: 79555501275485832, guid: 57db23cc7a9bd7340935bf53af4cede9, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -63
+      objectReference: {fileID: 0}
+    - target: {fileID: 497840553811349928, guid: 57db23cc7a9bd7340935bf53af4cede9, type: 3}
+      propertyPath: m_Name
+      value: textoJogador2
       objectReference: {fileID: 0}
     - target: {fileID: 2511746710151070907, guid: 57db23cc7a9bd7340935bf53af4cede9, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -466,13 +486,16 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3689283536875987483, guid: 57db23cc7a9bd7340935bf53af4cede9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1516641249}
+    - targetCorrespondingSourceObject: {fileID: 497840553811349928, guid: 57db23cc7a9bd7340935bf53af4cede9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1516641252}
   m_SourcePrefab: {fileID: 100100000, guid: 57db23cc7a9bd7340935bf53af4cede9, type: 3}
 --- !u!114 &1516641247 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8007698513804130559, guid: 57db23cc7a9bd7340935bf53af4cede9, type: 3}
   m_PrefabInstance: {fileID: 1516641246}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1516641251}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
@@ -495,12 +518,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1abdd14da88b2c74db3e1d4bf3dfe7ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterfaceMoedas
-  textoDeMoedas: {fileID: 1516641247}
+  textoDeMoedas: {fileID: 0}
+  idJogador: 1
 --- !u!224 &1516641250 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5120662850519462480, guid: 57db23cc7a9bd7340935bf53af4cede9, type: 3}
   m_PrefabInstance: {fileID: 1516641246}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1516641251 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 497840553811349928, guid: 57db23cc7a9bd7340935bf53af4cede9, type: 3}
+  m_PrefabInstance: {fileID: 1516641246}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1516641252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1516641251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7779e86ed88f41d4aa100479394bf9be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InterfaceMoedas
+  textoDeMoedas: {fileID: 1516641247}
+  idJogador: 2
 --- !u!1 &2121856169
 GameObject:
   m_ObjectHideFlags: 0

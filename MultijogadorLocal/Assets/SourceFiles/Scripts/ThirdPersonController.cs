@@ -1,5 +1,6 @@
-﻿ using UnityEngine;
-#if ENABLE_INPUT_SYSTEM 
+﻿using UnityEngine;
+using System.Collections.Generic;
+#if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
 
@@ -108,6 +109,8 @@ public bool IsRespawning { get; set; } = false;
         private int _animIDFreeFall;
         private int _animIDMotionSpeed;
 
+        private static readonly HashSet<int> idsEmUso =
+            new HashSet<int>();
 #if ENABLE_INPUT_SYSTEM 
         private PlayerInput _playerInput;
 #endif
@@ -127,7 +130,7 @@ public bool IsRespawning { get; set; } = false;
 #if ENABLE_INPUT_SYSTEM
                 return _playerInput.currentControlScheme == "KeyboardMouse";
 #else
-				return false;
+             return false;
 #endif
             }
         }
@@ -135,13 +138,18 @@ public bool IsRespawning { get; set; } = false;
 
         private void Awake()
         {
-            // get a reference to our main camera
+            // Cada robô recebe automaticamente o menor ID livre,
+            // começando em 1. Assim não é necessário configurar IDs no Inspector.
+            PlayerId = ObterProximoIDLivre();
+            idsEmUso.Add(PlayerId);
+
+            Debug.Log($"ID atribuído ao robô: {PlayerId}", this);
+
             if (_mainCamera == null)
             {
                 _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
             }
         }
-
         private void Start()
 {
     _cinemachineTargetYaw = CinemachineCameraTarget.transform.rotation.eulerAngles.y;
@@ -152,7 +160,7 @@ public bool IsRespawning { get; set; } = false;
 #if ENABLE_INPUT_SYSTEM 
     _playerInput = GetComponent<PlayerInput>();
 #else
-	Debug.LogError("Starter Assets package is missing dependencies. Please use Tools/Starter Assets/Reinstall Dependencies to fix it");
+    Debug.LogError("Starter Assets package is missing dependencies. Please use Tools/Starter Assets/Reinstall Dependencies to fix it");
 #endif
     
     AssignAnimationIDs();
@@ -429,29 +437,87 @@ public bool IsRespawning { get; set; } = false;
 }
 
      
+       
         private void OnEnable()
         {
-            PlayerobserverManage.MoedaColetada += AumentarVelocidade;
+            PlayerobserverManage.MoedaColetada += AoColetarMoeda;
         }
 
         private void OnDisable()
         {
-            PlayerobserverManage.MoedaColetada -= AumentarVelocidade;
+            PlayerobserverManage.MoedaColetada -= AoColetarMoeda;
         }
 
-       
+        private void AoColetarMoeda(int idJogador)
+        {
+            // Ignora moedas coletadas pelo outro jogador.
+            if (idJogador != PlayerId)
+                return;
+
+            AumentarVelocidade();
+        }
+
         public int PlayerId { get; private set; }
+
+        private static int ObterProximoIDLivre()
+        {
+            int id = 1;
+
+            while (idsEmUso.Contains(id))
+            {
+                id++;
+            }
+
+            return id;
+        }
+
+        private void OnDestroy()
+        {
+            // Libera o ID quando o robô é destruído, permitindo reutilizá-lo
+            // quando uma nova partida instanciar os jogadores novamente.
+            idsEmUso.Remove(PlayerId);
+        }
 
         public void DefinirPlayerID(int id)
         {
+            if (id <= 0)
+            {
+                Debug.LogWarning("O ID do jogador deve ser maior que zero.", this);
+                return;
+            }
+
+            if (PlayerId == id)
+            {
+                return;
+            }
+
+            if (idsEmUso.Contains(id))
+            {
+                Debug.LogWarning(
+                    $"O ID {id} já está em uso por outro robô. O ID não foi alterado.",
+                    this
+                );
+                return;
+            }
+
+            idsEmUso.Remove(PlayerId);
             PlayerId = id;
+            idsEmUso.Add(PlayerId);
+
+            Debug.Log($"ID do robô atualizado para: {PlayerId}", this);
         }
 
         public void AumentarVelocidade()
         {
-            MoveSpeed += 1f;
-            Debug.Log($"Jogador {PlayerId}: velocidade = {MoveSpeed}");
+            MoveSpeed += 0.5f;
+            SprintSpeed += 0.5f;
+
+            Debug.Log(
+                $"Jogador {PlayerId}: velocidade normal = {MoveSpeed}, " +
+                $"corrida = {SprintSpeed}"
+            );
         }
+
 
     }
   
