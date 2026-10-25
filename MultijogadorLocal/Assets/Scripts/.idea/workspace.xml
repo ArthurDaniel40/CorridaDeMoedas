@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeSettings">
+    <configurations />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="b91b49bc-4186-48b5-8af5-2317e2a8c110" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../Materials/Material_Stars.mat" beforeDir="false" afterPath="$PROJECT_DIR$/../Materials/Material_Stars.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Materials/Material_WhiteGrid.mat" beforeDir="false" afterPath="$PROJECT_DIR$/../Materials/Material_WhiteGrid.mat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Scenes/GetStarted_Scene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/../Scenes/GetStarted_Scene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SeguirJogador.cs" beforeDir="false" afterPath="$PROJECT_DIR$/SeguirJogador.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ntefaceMoedas.inputactions" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ntefaceMoedas.inputactions.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SourceFiles/InputSystem/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SourceFiles/InputSystem/.idea/encodings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SourceFiles/InputSystem/.idea/indexLayout.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SourceFiles/Scripts/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SourceFiles/Scripts/.idea/encodings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SourceFiles/Scripts/.idea/indexLayout.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SourceFiles/Scripts/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../SourceFiles/Settings/UniversalRenderPipelineGlobalSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/../SourceFiles/Settings/UniversalRenderPipelineGlobalSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/../../ProjectSettings/ProjectSettings.asset" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="47" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../.." />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/PlayerManage.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/RobotAtack.cs" root0="SKIP_HIGHLIGHTING" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="4.695887631263101E-44" />
+      <entry key="MS500" value="3.4544495745705114E-9" />
+      <entry key="S2" value="0.031238794491906842" />
+      <entry key="S5" value="1.2109930954256076" />
+      <entry key="S10" value="4.780832190960354" />
+      <entry key="S30" value="12.946360235472753" />
+      <entry key="S60" value="16.826152077129215" />
+      <entry key="M2" value="19.22506304526886" />
+      <entry key="M5" value="20.84100581559815" />
+      <entry key="M10" value="21.411982806671595" />
+      <entry key="M15" value="21.606068268168954" />
+      <entry key="M30" value="21.802067174038285" />
+      <entry key="H1" value="21.900790558078437" />
+      <entry key="H2" value="21.95033435987777" />
+      <entry key="H4" value="21.975151929856864" />
+      <entry key="D1" value="21.995856535184544" />
+      <entry key="W1" value="21.999408024519163" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.0" />
+      <entry key="H1" value="1.0" />
+      <entry key="H2" value="1.0" />
+      <entry key="H4" value="1.0" />
+      <entry key="D1" value="1.0" />
+      <entry key="W1" value="1.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="6.761544609942747E-9" />
+      <entry key="MS500" value="0.023227862501307445" />
+      <entry key="S2" value="0.4214141582126086" />
+      <entry key="S5" value="1.8898549584173323" />
+      <entry key="S10" value="5.582528841658249" />
+      <entry key="S30" value="13.84778100369896" />
+      <entry key="S60" value="17.767737830106423" />
+      <entry key="M2" value="20.192839524816772" />
+      <entry key="M5" value="21.827272714616644" />
+      <entry key="M10" value="22.404964360347055" />
+      <entry key="M15" value="22.601354662566646" />
+      <entry key="M30" value="22.79969282368428" />
+      <entry key="H1" value="22.89959895298262" />
+      <entry key="H2" value="22.949737444427633" />
+      <entry key="H4" value="22.974853193225687" />
+      <entry key="D1" value="22.995806706951154" />
+      <entry key="W1" value="22.999400905249274" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 5
+}</component>
+  <component name="ProjectId" id="3LCfUW3K21ec7i646doxYb3dVlq" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="b91b49bc-4186-48b5-8af5-2317e2a8c110" name="Changes" comment="" />
+      <created>1792962994077</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1792962994077</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
+  <component name="VcsManagerConfiguration">
+    <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.OperationCanceledException" breakIfHandledByOtherCode="false" displayValue="System.OperationCanceledException" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.Tasks.TaskCanceledException" breakIfHandledByOtherCode="false" displayValue="System.Threading.Tasks.TaskCanceledException" />
+          <option name="timeStamp" value="2" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
+          <option name="timeStamp" value="3" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

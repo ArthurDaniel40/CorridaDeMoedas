@@ -82,6 +82,7 @@ namespace StarterAssets
         private float _cinemachineTargetYaw;
         private float _cinemachineTargetPitch;
 
+        private RobotKnockback _robotKnockback;
         // Camera starting position and rotation
 private Vector3 _cameraStartingPosition;
 private Quaternion _cameraStartingRotation;
@@ -156,6 +157,7 @@ public bool IsRespawning { get; set; } = false;
 
     _hasAnimator = TryGetComponent(out _animator);
     _controller = GetComponent<CharacterController>();
+    _robotKnockback = GetComponent<RobotKnockback>();
     _input = GetComponent<StarterAssetsInputs>();
 #if ENABLE_INPUT_SYSTEM 
     _playerInput = GetComponent<PlayerInput>();
@@ -247,73 +249,107 @@ public bool IsRespawning { get; set; } = false;
     );
 }
 
-        private void Move()
-        {
-            // set target speed based on move speed, sprint speed and if sprint is pressed
-            float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
+       private void Move()
+{
+    // Define a velocidade desejada conforme o movimento e a corrida.
+    float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
 
-            // a simplistic acceleration and deceleration designed to be easy to remove, replace, or iterate upon
+    // Se não houver entrada, para o movimento normal.
+    if (_input.move == Vector2.zero)
+        targetSpeed = 0.0f;
 
-            // note: Vector2's == operator uses approximation so is not floating point error prone, and is cheaper than magnitude
-            // if there is no input, set the target speed to 0
-            if (_input.move == Vector2.zero) targetSpeed = 0.0f;
+    // Velocidade horizontal atual do CharacterController.
+    float currentHorizontalSpeed = new Vector3(
+        _controller.velocity.x,
+        0.0f,
+        _controller.velocity.z
+    ).magnitude;
 
-            // a reference to the players current horizontal velocity
-            float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
+    float speedOffset = 0.1f;
+    float inputMagnitude = _input.analogMovement
+        ? _input.move.magnitude
+        : 1f;
 
-            float speedOffset = 0.1f;
-            float inputMagnitude = _input.analogMovement ? _input.move.magnitude : 1f;
+    // Aceleração e desaceleração do movimento normal.
+    if (currentHorizontalSpeed < targetSpeed - speedOffset ||
+        currentHorizontalSpeed > targetSpeed + speedOffset)
+    {
+        _speed = Mathf.Lerp(
+            currentHorizontalSpeed,
+            targetSpeed * inputMagnitude,
+            Time.deltaTime * SpeedChangeRate
+        );
 
-            // accelerate or decelerate to target speed
-            if (currentHorizontalSpeed < targetSpeed - speedOffset ||
-                currentHorizontalSpeed > targetSpeed + speedOffset)
-            {
-                // creates curved result rather than a linear one giving a more organic speed change
-                // note T in Lerp is clamped, so we don't need to clamp our speed
-                _speed = Mathf.Lerp(currentHorizontalSpeed, targetSpeed * inputMagnitude,
-                    Time.deltaTime * SpeedChangeRate);
+        _speed = Mathf.Round(_speed * 1000f) / 1000f;
+    }
+    else
+    {
+        _speed = targetSpeed;
+    }
 
-                // round speed to 3 decimal places
-                _speed = Mathf.Round(_speed * 1000f) / 1000f;
-            }
-            else
-            {
-                _speed = targetSpeed;
-            }
+    // Atualiza a animação.
+    _animationBlend = Mathf.Lerp(
+        _animationBlend,
+        targetSpeed,
+        Time.deltaTime * SpeedChangeRate
+    );
 
-            _animationBlend = Mathf.Lerp(_animationBlend, targetSpeed, Time.deltaTime * SpeedChangeRate);
-            if (_animationBlend < 0.01f) _animationBlend = 0f;
+    if (_animationBlend < 0.01f)
+        _animationBlend = 0f;
 
-            // normalise input direction
-            Vector3 inputDirection = new Vector3(_input.move.x, 0.0f, _input.move.y).normalized;
+    // Normaliza a direção da entrada.
+    Vector3 inputDirection = new Vector3(
+        _input.move.x,
+        0.0f,
+        _input.move.y
+    ).normalized;
 
-            // note: Vector2's != operator uses approximation so is not floating point error prone, and is cheaper than magnitude
-            // if there is a move input rotate player when the player is moving
-            if (_input.move != Vector2.zero)
-            {
-                _targetRotation = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg +
-                                  _mainCamera.transform.eulerAngles.y;
-                float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity,
-                    RotationSmoothTime);
+    // Rotaciona o personagem conforme a direção da entrada e a câmera.
+    if (_input.move != Vector2.zero)
+    {
+        _targetRotation =
+            Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg
+            + _mainCamera.transform.eulerAngles.y;
 
-                // rotate to face input direction relative to camera position
-                transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
-            }
+        float rotation = Mathf.SmoothDampAngle(
+            transform.eulerAngles.y,
+            _targetRotation,
+            ref _rotationVelocity,
+            RotationSmoothTime
+        );
 
+        transform.rotation = Quaternion.Euler(
+            0.0f,
+            rotation,
+            0.0f
+        );
+    }
 
-            Vector3 targetDirection = Quaternion.Euler(0.0f, _targetRotation, 0.0f) * Vector3.forward;
+    // Calcula a direção do movimento normal.
+    Vector3 targetDirection =
+        Quaternion.Euler(0.0f, _targetRotation, 0.0f)
+        * Vector3.forward;
 
-            // move the player
-            _controller.Move(targetDirection.normalized * (_speed * Time.deltaTime) +
-                             new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
+    // Movimento normal, incluindo a velocidade vertical.
+    Vector3 movimentoNormal =
+        targetDirection.normalized * (_speed * Time.deltaTime)
+        + Vector3.up * (_verticalVelocity * Time.deltaTime);
 
-            // update animator if using character
-            if (_hasAnimator)
-            {
-                _animator.SetFloat(_animIDSpeed, _animationBlend);
-                _animator.SetFloat(_animIDMotionSpeed, inputMagnitude);
-            }
-        }
+    // Movimento adicional causado pelo empurrão do adversário.
+    Vector3 movimentoEmpurrao = _robotKnockback != null
+        ? _robotKnockback.ObterDeslocamentoHorizontal(Time.deltaTime)
+        : Vector3.zero;
+
+    // Aplica os dois movimentos em uma única chamada.
+    _controller.Move(movimentoNormal + movimentoEmpurrao);
+
+    // Atualiza os parâmetros do Animator.
+    if (_hasAnimator)
+    {
+        _animator.SetFloat(_animIDSpeed, _animationBlend);
+        _animator.SetFloat(_animIDMotionSpeed, inputMagnitude);
+    }
+}
 
         private void JumpAndGravity()
         {
@@ -517,6 +553,13 @@ public bool IsRespawning { get; set; } = false;
                 $"corrida = {SprintSpeed}"
             );
         }
+        public void AplicarImpulsoVertical(float impulso)
+        {
+            _verticalVelocity = Mathf.Max(
+                _verticalVelocity,
+                impulso
+            );
+        } 
 
 
     }

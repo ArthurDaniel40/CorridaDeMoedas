@@ -1931,6 +1931,8 @@ GameObject:
   - component: {fileID: 7888870423227802977}
   - component: {fileID: 1113369256212864554}
   - component: {fileID: 8098262152689700143}
+  - component: {fileID: 1138446222311459085}
+  - component: {fileID: 5821701304153148657}
   m_Layer: 8
   m_Name: Robot
   m_TagString: Player
@@ -2224,6 +2226,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1a20a70782e8b74b8c69bff123715ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClasseGerenciadora
+--- !u!114 &1138446222311459085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5633379113638269974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee636ebbe648929469892b99a89ade8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StarterAssets.RobotKnockback
+  desaceleracaoHorizontal: 7
+--- !u!114 &5821701304153148657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5633379113638269974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dce2b07202f99f04e98e66f2ce48067d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RobotAttack
+  nomeAcaoAtaque: Empurrar
+  alcanceAtaque: 10
+  tempoRecarga: 1.5
+  forcaBase: 7
+  forcaPorMoeda: 1.5
+  impulsoVertical: 4
+  impulsoVerticalPorMoeda: 0.4
 --- !u!1 &5744773588333972899
 GameObject:
   m_ObjectHideFlags: 0
