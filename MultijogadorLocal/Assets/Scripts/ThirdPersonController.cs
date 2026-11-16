@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections.Generic;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -249,66 +249,48 @@ public bool IsRespawning { get; set; } = false;
     );
 }
 
-       private void Move()
+       
+private void Move()
 {
-    // Define a velocidade desejada conforme o movimento e a corrida.
-    float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
+    // Verifica se o robo esta sendo empurrado.
+    bool sendoEmpurrado =
+        _robotKnockback != null &&
+        _robotKnockback.EstaSendoEmpurrado;
 
-    // Se não houver entrada, para o movimento normal.
+    float targetSpeed =
+        _input.sprint ? SprintSpeed : MoveSpeed;
+
     if (_input.move == Vector2.zero)
-        targetSpeed = 0.0f;
+        targetSpeed = 0f;
 
-    // Velocidade horizontal atual do CharacterController.
-    float currentHorizontalSpeed = new Vector3(
-        _controller.velocity.x,
-        0.0f,
-        _controller.velocity.z
-    ).magnitude;
-
-    float speedOffset = 0.1f;
     float inputMagnitude = _input.analogMovement
         ? _input.move.magnitude
         : 1f;
 
-    // Aceleração e desaceleração do movimento normal.
-    if (currentHorizontalSpeed < targetSpeed - speedOffset ||
-        currentHorizontalSpeed > targetSpeed + speedOffset)
-    {
-        _speed = Mathf.Lerp(
-            currentHorizontalSpeed,
-            targetSpeed * inputMagnitude,
-            Time.deltaTime * SpeedChangeRate
-        );
-
-        _speed = Mathf.Round(_speed * 1000f) / 1000f;
-    }
-    else
-    {
-        _speed = targetSpeed;
-    }
-
-    // Atualiza a animação.
-    _animationBlend = Mathf.Lerp(
-        _animationBlend,
-        targetSpeed,
-        Time.deltaTime * SpeedChangeRate
+    // Calcula a velocidade normal sem utilizar
+    // _controller.velocity, que inclui o empurrao.
+    _speed = Mathf.MoveTowards(
+        _speed,
+        targetSpeed * inputMagnitude,
+        SpeedChangeRate * Time.deltaTime
     );
 
-    if (_animationBlend < 0.01f)
-        _animationBlend = 0f;
-
-    // Normaliza a direção da entrada.
     Vector3 inputDirection = new Vector3(
         _input.move.x,
-        0.0f,
+        0f,
         _input.move.y
     ).normalized;
 
-    // Rotaciona o personagem conforme a direção da entrada e a câmera.
-    if (_input.move != Vector2.zero)
+    // Mantem a rotacao original do Starter Assets.
+    // Durante o empurrao, o jogador nao gira
+    // em resposta aos comandos do teclado.
+    if (_input.move != Vector2.zero && !sendoEmpurrado)
     {
         _targetRotation =
-            Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg
+            Mathf.Atan2(
+                inputDirection.x,
+                inputDirection.z
+            ) * Mathf.Rad2Deg
             + _mainCamera.transform.eulerAngles.y;
 
         float rotation = Mathf.SmoothDampAngle(
@@ -319,37 +301,76 @@ public bool IsRespawning { get; set; } = false;
         );
 
         transform.rotation = Quaternion.Euler(
-            0.0f,
+            0f,
             rotation,
-            0.0f
+            0f
         );
     }
 
-    // Calcula a direção do movimento normal.
     Vector3 targetDirection =
-        Quaternion.Euler(0.0f, _targetRotation, 0.0f)
-        * Vector3.forward;
+        Quaternion.Euler(
+            0f,
+            _targetRotation,
+            0f
+        ) * Vector3.forward;
 
-    // Movimento normal, incluindo a velocidade vertical.
-    Vector3 movimentoNormal =
-        targetDirection.normalized * (_speed * Time.deltaTime)
-        + Vector3.up * (_verticalVelocity * Time.deltaTime);
+    // Movimento normal.
+    Vector3 movimentoNormal = Vector3.zero;
 
-    // Movimento adicional causado pelo empurrão do adversário.
-    Vector3 movimentoEmpurrao = _robotKnockback != null
-        ? _robotKnockback.ObterDeslocamentoHorizontal(Time.deltaTime)
+    if (!sendoEmpurrado)
+    {
+        movimentoNormal =
+            targetDirection.normalized *
+            (_speed * Time.deltaTime);
+    }
+
+    // Movimento causado pelo golpe.
+    Vector3 movimentoEmpurrao =
+        _robotKnockback != null
+        ? _robotKnockback.ObterDeslocamentoHorizontal(
+            Time.deltaTime
+        )
         : Vector3.zero;
 
-    // Aplica os dois movimentos em uma única chamada.
-    _controller.Move(movimentoNormal + movimentoEmpurrao);
+    // Mantem a gravidade e o impulso vertical.
+    Vector3 movimentoVertical =
+        Vector3.up *
+        (_verticalVelocity * Time.deltaTime);
 
-    // Atualiza os parâmetros do Animator.
+    // Move o personagem uma unica vez.
+    _controller.Move(
+        movimentoNormal +
+        movimentoEmpurrao +
+        movimentoVertical
+    );
+
+    // Animacoes.
+    float velocidadeAnimacao =
+        sendoEmpurrado ? 0f : targetSpeed;
+
+    _animationBlend = Mathf.Lerp(
+        _animationBlend,
+        velocidadeAnimacao,
+        Time.deltaTime * SpeedChangeRate
+    );
+
+    if (_animationBlend < 0.01f)
+        _animationBlend = 0f;
+
     if (_hasAnimator)
     {
-        _animator.SetFloat(_animIDSpeed, _animationBlend);
-        _animator.SetFloat(_animIDMotionSpeed, inputMagnitude);
+        _animator.SetFloat(
+            _animIDSpeed,
+            _animationBlend
+        );
+
+        _animator.SetFloat(
+            _animIDMotionSpeed,
+            sendoEmpurrado ? 0f : inputMagnitude
+        );
     }
 }
+
 
         private void JumpAndGravity()
         {
@@ -372,7 +393,7 @@ public bool IsRespawning { get; set; } = false;
                 }
 
                 // Jump
-                if (_input.jump && _jumpTimeoutDelta <= 0.0f)
+                if (_input.jump && (_robotKnockback == null || !_robotKnockback.EstaSendoEmpurrado) && _jumpTimeoutDelta <= 0.0f)
                 {
                     // the square root of H * -2 * G = how much velocity needed to reach desired height
                     _verticalVelocity = Mathf.Sqrt(JumpHeight * -2f * Gravity);
@@ -553,6 +574,16 @@ public bool IsRespawning { get; set; } = false;
                 $"corrida = {SprintSpeed}"
             );
         }
+        // Respawn: limpa tanto o movimento vertical como o empurrao armazenado.
+        public void ResetarMovimento()
+        {
+            _verticalVelocity = 0f;
+            _speed = 0f;
+            _animationBlend = 0f;
+            if (_robotKnockback == null) _robotKnockback = GetComponent<RobotKnockback>();
+            if (_robotKnockback != null) _robotKnockback.ResetarImpulso();
+        }
+
         public void AplicarImpulsoVertical(float impulso)
         {
             _verticalVelocity = Mathf.Max(
@@ -560,7 +591,6 @@ public bool IsRespawning { get; set; } = false;
                 impulso
             );
         } 
-
 
     }
   

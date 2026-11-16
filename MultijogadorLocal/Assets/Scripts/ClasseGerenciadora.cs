@@ -7,7 +7,8 @@ public class ClasseGerenciadora : MonoBehaviour
 
     private void Awake()
     {
-        jogador = GetComponentInParent<ThirdPersonController>();
+        jogador =
+            GetComponentInParent<ThirdPersonController>();
     }
 
     private void OnTriggerEnter(Collider outroObjeto)
@@ -18,16 +19,26 @@ public class ClasseGerenciadora : MonoBehaviour
         if (jogador == null)
         {
             Debug.LogError(
-                "ThirdPersonController não encontrado!", this);
+                "ThirdPersonController nao encontrado!",
+                this
+            );
             return;
         }
 
-        Debug.Log("Moeda coletada pelo jogador: " + jogador.PlayerId);
+        Debug.Log(
+            "Moeda coletada pelo jogador: " +
+            jogador.PlayerId
+        );
 
-        jogador.AumentarVelocidade();
+        // O evento ja aumenta a velocidade.
+        PlayerobserverManage.RegistrarMoeda(
+            jogador.PlayerId
+        );
 
-        
-        PlayerobserverManage.RegistrarMoeda(jogador.PlayerId);
+        // Impede que a moeda seja coletada
+        // novamente no mesmo frame.
+        outroObjeto.gameObject.SetActive(false);
+
         Destroy(outroObjeto.gameObject);
     }
 }

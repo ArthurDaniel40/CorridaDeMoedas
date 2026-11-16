@@ -1,30 +1,35 @@
+
 using UnityEngine;
 
 namespace StarterAssets
 {
+    [RequireComponent(typeof(ThirdPersonController))]
     public class RobotKnockback : MonoBehaviour
     {
-        [Header("Configuração do impulso")]
-        [SerializeField] private float desaceleracaoHorizontal = 12f;
+        [Header("Empurrao horizontal")]
+        [SerializeField, Min(0.01f)]
+        private float desaceleracaoHorizontal = 12f;
 
-        [Header("Limites de segurança")]
-        [SerializeField] private float velocidadeHorizontalMaxima = 5f;
+        [SerializeField, Min(0.01f)]
+        private float velocidadeHorizontalMaxima = 18f;
+
+        [SerializeField, Min(0f)]
+        private float velocidadeMinima = 0.1f;
+
+        [Header("Impulso vertical")]
+        [SerializeField, Min(0.01f)]
+        private float impulsoVerticalMaximo = 12f;
 
         private ThirdPersonController controlador;
         private Vector3 velocidadeHorizontal;
 
+        public bool EstaSendoEmpurrado =>
+            velocidadeHorizontal.sqrMagnitude >
+            velocidadeMinima * velocidadeMinima;
+
         private void Awake()
         {
             controlador = GetComponent<ThirdPersonController>();
-
-            if (controlador == null)
-            {
-                Debug.LogError(
-                    "RobotKnockback precisa estar no mesmo objeto " +
-                    "que ThirdPersonController.",
-                    this
-                );
-            }
         }
 
         public void ReceberImpulso(Vector3 impulso)
@@ -43,20 +48,31 @@ namespace StarterAssets
                 velocidadeHorizontalMaxima
             );
 
-            controlador.AplicarImpulsoVertical(
-                Mathf.Min(impulso.y, 4f)
+            float vertical = Mathf.Clamp(
+                impulso.y,
+                0f,
+                impulsoVerticalMaximo
             );
 
+            controlador.AplicarImpulsoVertical(vertical);
+
             Debug.Log(
-                $"ROBÔ ATINGIDO: {name} | " +
-                $"Impulso recebido: {horizontal} | " +
-                $"Velocidade armazenada: {velocidadeHorizontal}"
+                $"{name}: knockback horizontal={velocidadeHorizontal}; " +
+                $"vertical={vertical:F2}",
+                this
             );
         }
 
         public Vector3 ObterDeslocamentoHorizontal(float deltaTime)
         {
-            Vector3 deslocamento = velocidadeHorizontal * deltaTime;
+            if (!EstaSendoEmpurrado)
+            {
+                velocidadeHorizontal = Vector3.zero;
+                return Vector3.zero;
+            }
+
+            Vector3 deslocamento =
+                velocidadeHorizontal * deltaTime;
 
             velocidadeHorizontal = Vector3.MoveTowards(
                 velocidadeHorizontal,
@@ -65,6 +81,11 @@ namespace StarterAssets
             );
 
             return deslocamento;
+        }
+
+        public void ResetarImpulso()
+        {
+            velocidadeHorizontal = Vector3.zero;
         }
     }
 }
