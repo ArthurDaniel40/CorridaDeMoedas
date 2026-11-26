@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeSettings">
+    <configurations />
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="18d07fd0-a550-4c05-a730-64dd37f04eb6" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../../Scripts/RobotAttack.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/../../Scripts/RobotAttack.cs.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../Scripts/RobotKnockback.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/../../Scripts/RobotKnockback.cs.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ThirdPersonController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/ThirdPersonController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Pickup.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Pickup.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -15,6 +23,7 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../../../.." />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Pickup.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/ThirdPersonController.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">

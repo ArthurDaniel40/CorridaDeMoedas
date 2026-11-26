@@ -1,49 +1,74 @@
 using UnityEngine;
+using StarterAssets;
 
 public class Pickup : MonoBehaviour
 {
     [Header("Effects")]
-    public GameObject particleEffectPrefab; // Assign particle system prefab in Inspector
+    public GameObject particleEffectPrefab;
 
     [Header("Motion Settings")]
-    public float rotationSpeed = 100f; // Rotation speed in degrees per second
-    public float bobbingAmount = 0.1f; // Amplitude of bobbing motion
-    public float bobbingSpeed = 1f; // Speed of bobbing motion
+    public float rotationSpeed = 100f;
+    public float bobbingAmount = 0.1f;
+    public float bobbingSpeed = 1f;
 
     private Vector3 startPosition;
     private float timer;
 
+    private bool coletada = false;
+
     void Start()
     {
-        // Remember the original position of the GameObject
         startPosition = transform.position;
     }
 
     void Update()
     {
-        // Rotate the object around its up axis
-        transform.Rotate(Vector3.up, rotationSpeed * Time.deltaTime, Space.World);
+        transform.Rotate(
+            Vector3.up,
+            rotationSpeed * Time.deltaTime,
+            Space.World
+        );
 
-        // Create a bobbing motion up and down
         timer += Time.deltaTime * bobbingSpeed;
-        float newY = startPosition.y + Mathf.Sin(timer) * bobbingAmount;
-        transform.position = new Vector3(transform.position.x, newY, transform.position.z);
+
+        float newY =
+            startPosition.y + Mathf.Sin(timer) * bobbingAmount;
+
+        transform.position = new Vector3(
+            transform.position.x,
+            newY,
+            transform.position.z
+        );
     }
 
     void OnTriggerEnter(Collider other)
     {
-        // Check if the colliding object has the "Player" tag
-        if (other.CompareTag("Player"))
+        if (coletada)
+            return;
+
+        ThirdPersonController jogador =
+            other.GetComponentInParent<ThirdPersonController>();
+
+        if (jogador == null || jogador.PlayerId <= 0)
+            return;
+
+        coletada = true;
+
+        EstrelasObserver.RegistrarEstrela(jogador.PlayerId);
+
+        Debug.Log(
+            $"Jogador {jogador.PlayerId} coletou uma estrela!"
+        );
+
+        if (particleEffectPrefab != null)
         {
-            // Instantiate the particle effect
-            if (particleEffectPrefab != null)
-            {
-                Instantiate(particleEffectPrefab, transform.position, Quaternion.identity);
-            }
-
-            // Destroy the star
-            Destroy(gameObject);
-
+            Instantiate(
+                particleEffectPrefab,
+                transform.position,
+                Quaternion.identity
+            );
         }
+
+        Destroy(gameObject);
     }
 }
