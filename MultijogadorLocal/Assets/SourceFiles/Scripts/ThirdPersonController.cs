@@ -243,10 +243,7 @@ public bool IsRespawning { get; set; } = false;
     _cinemachineTargetPitch = ClampAngle(_cinemachineTargetPitch, BottomClamp, TopClamp);
 
     CinemachineCameraTarget.transform.rotation = Quaternion.Euler(
-        _cinemachineTargetPitch + CameraAngleOverride,
-        _cinemachineTargetYaw,
-        0.0f
-    );
+        _cinemachineTargetPitch + CameraAngleOverride, _cinemachineTargetYaw, 0.0f);
 }
 
        private void Move()
@@ -255,20 +252,12 @@ public bool IsRespawning { get; set; } = false;
     float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
 
     // Se não houver entrada, para o movimento normal.
-    if (_input.move == Vector2.zero)
-        targetSpeed = 0.0f;
+    if (_input.move == Vector2.zero) targetSpeed = 0.0f;
 
     // Velocidade horizontal atual do CharacterController.
-    float currentHorizontalSpeed = new Vector3(
-        _controller.velocity.x,
-        0.0f,
-        _controller.velocity.z
-    ).magnitude;
-
+    float currentHorizontalSpeed = _speed;
     float speedOffset = 0.1f;
-    float inputMagnitude = _input.analogMovement
-        ? _input.move.magnitude
-        : 1f;
+    float inputMagnitude = _input.analogMovement ? _input.move.magnitude : 1f;
 
     // Aceleração e desaceleração do movimento normal.
     if (currentHorizontalSpeed < targetSpeed - speedOffset ||
@@ -288,21 +277,12 @@ public bool IsRespawning { get; set; } = false;
     }
 
     // Atualiza a animação.
-    _animationBlend = Mathf.Lerp(
-        _animationBlend,
-        targetSpeed,
-        Time.deltaTime * SpeedChangeRate
-    );
+    _animationBlend = Mathf.Lerp(_animationBlend, targetSpeed, Time.deltaTime * SpeedChangeRate);
 
-    if (_animationBlend < 0.01f)
-        _animationBlend = 0f;
+    if (_animationBlend < 0.01f) _animationBlend = 0f;
 
     // Normaliza a direção da entrada.
-    Vector3 inputDirection = new Vector3(
-        _input.move.x,
-        0.0f,
-        _input.move.y
-    ).normalized;
+    Vector3 inputDirection = new Vector3(_input.move.x, 0.0f, _input.move.y).normalized;
 
     // Rotaciona o personagem conforme a direção da entrada e a câmera.
     if (_input.move != Vector2.zero)
@@ -312,17 +292,9 @@ public bool IsRespawning { get; set; } = false;
             + _mainCamera.transform.eulerAngles.y;
 
         float rotation = Mathf.SmoothDampAngle(
-            transform.eulerAngles.y,
-            _targetRotation,
-            ref _rotationVelocity,
-            RotationSmoothTime
-        );
+            transform.eulerAngles.y, _targetRotation, ref _rotationVelocity, RotationSmoothTime);
 
-        transform.rotation = Quaternion.Euler(
-            0.0f,
-            rotation,
-            0.0f
-        );
+        transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
     }
 
     // Calcula a direção do movimento normal.
