@@ -8,7 +8,7 @@ namespace StarterAssets
         [SerializeField] private float desaceleracaoHorizontal = 12f;
 
         [Header("Limites de segurança")]
-        [SerializeField] private float velocidadeHorizontalMaxima = 5f;
+        [SerializeField] private float velocidadeHorizontalMaxima = 18f;
 
         private ThirdPersonController controlador;
         private Vector3 velocidadeHorizontal;
@@ -44,7 +44,7 @@ namespace StarterAssets
             );
 
             controlador.AplicarImpulsoVertical(
-                Mathf.Min(impulso.y, 4f)
+                Mathf.Min(impulso.y, 9f)
             );
 
             Debug.Log(

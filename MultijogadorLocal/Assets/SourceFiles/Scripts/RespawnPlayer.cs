@@ -11,10 +11,9 @@ namespace StarterAssets
         public CinemachineCamera vCam;
         public AudioClip respawnSound;
 
-        public bool RespawnAutomatico { get; set; } = true;
         public bool Pronto => controlador != null && controlador.didStart;
         public bool ForaDaArena => transform.position.y < yThreshold;
-        public bool AcaoPressionada => ataque != null && ataque.AcaoPressionada;
+        public float Carga => ataque == null ? 0f : ataque.Carga;
 
         private Vector3 posicaoInicial;
         private Quaternion rotacaoInicial;
@@ -33,8 +32,7 @@ namespace StarterAssets
 
         private void Update()
         {
-            // Enquanto o segundo jogador não entrou, uma queda só reposiciona o robô.
-            if (RespawnAutomatico && ForaDaArena)
+            if (Time.timeScale > 0f && ForaDaArena)
             {
                 Reposicionar();
                 if (respawnSound != null)
@@ -44,7 +42,6 @@ namespace StarterAssets
 
         public void IniciarRound(Transform inicio)
         {
-            RespawnAutomatico = false;
             posicaoInicial = inicio.position;
             rotacaoInicial = inicio.rotation;
             Reposicionar();

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections.Generic;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -15,6 +15,26 @@ namespace StarterAssets
 #endif
     public class ThirdPersonController : MonoBehaviour
     {
+        [SerializeField] private RoboData dadosRobo;
+
+        public void ConfigurarRobo(RoboData dados, bool secundaria)
+        {
+            dadosRobo = dados;
+            MoveSpeed = dados.velocidade;
+            SprintSpeed = MoveSpeed + 3f;
+            GetComponent<RobotAttack>().DefinirForca(dados.forca);
+            var propriedades = new MaterialPropertyBlock();
+            Color cor = secundaria ? dados.secundaria : dados.principal;
+            foreach (var malha in GetComponentsInChildren<Renderer>(true))
+            {
+                if (!(malha is SkinnedMeshRenderer) && !(malha is MeshRenderer)) continue;
+                malha.GetPropertyBlock(propriedades);
+                propriedades.SetColor("_BaseColor", cor);
+                propriedades.SetColor("_Color", cor);
+                malha.SetPropertyBlock(propriedades);
+            }
+        }
+
         [Header("Player")]
         [Tooltip("Move speed of the character in m/s")]
         public float MoveSpeed = 2.0f;
@@ -140,6 +160,9 @@ public bool IsRespawning { get; set; } = false;
 
         private void Awake()
         {
+            if (dadosRobo != null)
+                ConfigurarRobo(dadosRobo, false);
+
             // Cada robô recebe automaticamente o menor ID livre,
             // começando em 1. Assim não é necessário configurar IDs no Inspector.
             PlayerId = ObterProximoIDLivre();

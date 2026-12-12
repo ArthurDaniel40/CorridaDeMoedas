@@ -22,11 +22,8 @@ public class ClasseGerenciadora : MonoBehaviour
             return;
         }
 
-        Debug.Log("Moeda coletada pelo jogador: " + jogador.PlayerId);
-
-        jogador.AumentarVelocidade();
-
-        
+        if (!outroObjeto.enabled) return;
+        outroObjeto.enabled = false;
         PlayerobserverManage.RegistrarMoeda(jogador.PlayerId);
         Destroy(outroObjeto.gameObject);
     }

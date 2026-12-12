@@ -672,7 +672,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GerenciadorSpawn
   prefabEstrela: {fileID: 3720867298404714495, guid: 0188d362571e34eb3a9af2feb73521cf, type: 3}
   prefabEsfera: {fileID: 6344140504414948303, guid: 063886b180156904baca46e1b3426c7e, type: 3}
-  intervaloEstrelas: 10
+  intervaloEstrelas: 3
   maxEstrelas: 3
   intervaloEsferas: 3
   maxEsferas: 8

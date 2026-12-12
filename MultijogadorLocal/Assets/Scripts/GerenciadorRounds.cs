@@ -13,6 +13,7 @@ public class GerenciadorRounds : MonoBehaviour
     [SerializeField] private GerenciadorSpawn coletaveis;
     [SerializeField, Min(0.5f)] private float segundosEntreRounds = 1.8f;
 
+    public const int Meta = 5;
     private const int VitoriasParaVencer = 2;
     private RespawnPlayer jogador1;
     private RespawnPlayer jogador2;
@@ -50,16 +51,20 @@ public class GerenciadorRounds : MonoBehaviour
         VoltarAEspera();
     }
 
+    private void OnEnable()
+    {
+        EstrelasObserver.EstrelasAtualizadas += ConferirEstrelas;
+    }
+
     private void OnDisable()
     {
+        EstrelasObserver.EstrelasAtualizadas -= ConferirEstrelas;
         VoltarAEspera();
     }
 
     private void VoltarAEspera()
     {
         RetomarTempo();
-        if (jogador1 != null) jogador1.RespawnAutomatico = true;
-        if (jogador2 != null) jogador2.RespawnAutomatico = true;
         VitoriasJ1 = VitoriasJ2 = VencedorDoRound = 0;
         RoundAtual = 1;
         Estado = Fase.AguardandoJogadores;
@@ -79,28 +84,22 @@ public class GerenciadorRounds : MonoBehaviour
             return;
         }
 
-        if (Estado == Fase.EmJogo)
-        {
-            // Os dois controladores já se moveram. Duas quedas no mesmo quadro empatam.
-            bool caiuJ1 = jogador1.ForaDaArena;
-            bool caiuJ2 = jogador2.ForaDaArena;
-            if (caiuJ1 || caiuJ2)
-                FinalizarRound(caiuJ1, caiuJ2);
-            return;
-        }
-
-        if (Estado == Fase.Intervalo && Time.unscaledTime < fimDoIntervalo)
+        if (Estado == Fase.EmJogo || Time.unscaledTime < fimDoIntervalo)
             return;
 
         if (Estado == Fase.Encerrada)
         {
-            if (!jogador1.AcaoPressionada && !jogador2.AcaoPressionada)
-                return;
-
-            VitoriasJ1 = VitoriasJ2 = 0;
+            RetomarTempo();
+            TelaRobos.MostrarVitoria(VencedorDoRound, VitoriasJ1, VitoriasJ2);
+            return;
         }
-
         IniciarRound();
+    }
+
+    public float Carga(int id)
+    {
+        var jogador = id == 1 ? jogador1 : jogador2;
+        return jogador == null ? 0f : jogador.Carga;
     }
 
     private void IniciarRound()
@@ -117,18 +116,16 @@ public class GerenciadorRounds : MonoBehaviour
         Atualizado?.Invoke();
     }
 
-    private void FinalizarRound(bool caiuJ1, bool caiuJ2)
+    private void ConferirEstrelas(int id, int quantidade)
     {
-        if (!caiuJ1)
-        {
-            VencedorDoRound = 1;
+        if (Estado != Fase.EmJogo || quantidade < Meta || (id != 1 && id != 2))
+            return;
+
+        VencedorDoRound = id;
+        if (id == 1)
             VitoriasJ1++;
-        }
-        else if (!caiuJ2)
-        {
-            VencedorDoRound = 2;
+        else
             VitoriasJ2++;
-        }
 
         Estado = VitoriasJ1 >= VitoriasParaVencer || VitoriasJ2 >= VitoriasParaVencer
             ? Fase.Encerrada

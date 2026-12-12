@@ -11,7 +11,9 @@ public class GameManager : MonoBehaviour
         Iniciando,
         Splash,
         MenuPrincipal,
-        Gameplay
+        Gameplay,
+        Selecao,
+        Vitoria
     }
 
     [Header("Estado atual")]
@@ -60,6 +62,15 @@ public class GameManager : MonoBehaviour
     {
         switch (sceneName)
         {
+            case "GUI":
+                return;
+            case "SelecaoRobos":
+                ChangeState(GameState.Selecao);
+                break;
+            case "Vitoria":
+                ChangeState(GameState.Vitoria);
+                break;
+            case "Iniciando":
             case "_Boot":
                 ChangeState(GameState.Iniciando);
                 break;

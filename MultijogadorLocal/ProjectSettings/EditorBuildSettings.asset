@@ -6,20 +6,29 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/GetStarted_Scene.unity
-    guid: 6888813f2bd9e4521b9b1343abf0c60f
+    path: Assets/Scenes/_Boot.unity
+    guid: f52079d256410a5c2ce8ff593de8f064
   - enabled: 1
-    path: Assets/Scenes/Iniciando.unity
-    guid: a490310d1914e1f428b634e02accf608
-  - enabled: 1
-    path: Assets/Scenes/GUI.unity
-    guid: 073df7c421751494f934281f87e5eb90
+    path: Assets/Scenes/Splash.unity
+    guid: ad6406aba6a10194aa8b85a73236ff40
   - enabled: 1
     path: Assets/Scenes/MenuPrincipal.unity
     guid: 6fa35763de44e8649a7be5e558a10c78
   - enabled: 1
-    path: Assets/Scenes/Splash.unity
-    guid: ad6406aba6a10194aa8b85a73236ff40
+    path: Assets/Scenes/SelecaoRobos.unity
+    guid: 6be4238562c50f441b66412c506a7f1b
+  - enabled: 1
+    path: Assets/Scenes/GetStarted_Scene.unity
+    guid: 6888813f2bd9e4521b9b1343abf0c60f
+  - enabled: 1
+    path: Assets/Scenes/GUI.unity
+    guid: 073df7c421751494f934281f87e5eb90
+  - enabled: 1
+    path: Assets/Scenes/Vitoria.unity
+    guid: a020e1f90ed2c356e7d0001ed987aba6
+  - enabled: 1
+    path: Assets/Scenes/Iniciando.unity
+    guid: a490310d1914e1f428b634e02accf608
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -1875,7 +1875,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5426007136642297761}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d230191fca0a211489836c8a2c607a8d, type: 3}
   m_Name: 
@@ -2252,10 +2252,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RobotAttack
   nomeAcaoAtaque: Empurrar
-  alcanceAtaque: 10
+  alcanceAtaque: 2.8
   tempoRecarga: 1.5
   forcaBase: 7
-  forcaPorMoeda: 1.5
+  forcaPorMoeda: 0.65
   impulsoVertical: 4
   impulsoVerticalPorMoeda: 0.4
 --- !u!1 &5744773588333972899

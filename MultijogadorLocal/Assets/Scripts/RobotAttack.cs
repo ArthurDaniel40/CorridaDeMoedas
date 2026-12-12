@@ -28,7 +28,12 @@ public class RobotAttack : MonoBehaviour
 
     private float proximoAtaque;
 
-    public bool AcaoPressionada => acaoAtaque != null && acaoAtaque.WasPressedThisFrame();
+    public float Carga => tempoRecarga <= 0f ? 1f :
+        Mathf.Clamp01(1f - (proximoAtaque - Time.time) / tempoRecarga);
+
+    public void DefinirForca(float forca) => forcaBase = forca;
+
+    private bool AcaoPressionada => acaoAtaque != null && acaoAtaque.WasPressedThisFrame();
 
     public void ReiniciarRecarga()
     {
@@ -76,6 +81,7 @@ public class RobotAttack : MonoBehaviour
         if (Time.time < proximoAtaque)
             return;
 
+        proximoAtaque = Time.time + tempoRecarga;
         Atacar();
     }
 
@@ -120,54 +126,13 @@ public class RobotAttack : MonoBehaviour
             return;
         }
 
-        int moedas = PlayerobserverManage.ObterMoedas(controlador.PlayerId
-        );
-
-        float proximidade = 1f - Mathf.Clamp01(menorDistancia / alcanceAtaque
-        );
-
-        float multiplicadorDistancia = Mathf.Lerp(multiplicadorDistanciaMinimo, multiplicadorDistanciaMaximo, proximidade
-        );
-
-        float forcaHorizontal =
-            (forcaBase + moedas * forcaPorMoeda)
-            * multiplicadorDistancia;
-
-        float forcaVertical =
-            (impulsoVertical + moedas * impulsoVerticalPorMoeda)
-            * multiplicadorDistancia;
-
-        // Direção horizontal entre os dois robôs.
-        // O adversário sempre será empurrado para longe do atacante.
-        Vector3 direcao = alvo.transform.position - transform.position;
-        direcao.y = 0f;
-
-        if (direcao.sqrMagnitude < 0.001f)
-        {
-            direcao = transform.forward;
-            direcao.y = 0f;
-        }
-
-        direcao.Normalize();
-        Debug.Log(
-            $"Direção do ataque: X={direcao.x:F2}, Z={direcao.z:F2}"
-        );
-
-        Vector3 impulso =
-            direcao * forcaHorizontal +
-            Vector3.up * forcaVertical;
-
-        knockback.ReceberImpulso(impulso);
-
-        proximoAtaque = Time.time + tempoRecarga;
-
-        Debug.Log(
-            $"Atacante: {controlador.PlayerId} | " +
-            $"Moedas: {moedas} | " +
-            $"Direção: {direcao} | " +
-            $"Força horizontal: {forcaHorizontal:F2} | " +
-            $"Força vertical: {forcaVertical:F2}"
-        );
+        int moedas = PlayerobserverManage.ObterMoedas(controlador.PlayerId);
+        float proximidade = 1f - Mathf.Clamp01(menorDistancia / alcanceAtaque);
+        float fator = Mathf.Lerp(multiplicadorDistanciaMinimo, multiplicadorDistanciaMaximo, proximidade);
+        float horizontal = (forcaBase + moedas * forcaPorMoeda) * fator;
+        float vertical = (impulsoVertical + moedas * impulsoVerticalPorMoeda) * fator;
+        Vector3 frente = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+        knockback.ReceberImpulso(frente * horizontal + Vector3.up * vertical);
     }
 
     private void OnDrawGizmosSelected()
