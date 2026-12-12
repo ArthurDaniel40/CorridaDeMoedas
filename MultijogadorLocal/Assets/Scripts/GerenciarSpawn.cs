@@ -32,6 +32,18 @@ public class GerenciadorSpawn : MonoBehaviour
         areaSpawn = GetComponent<BoxCollider>();
     }
 
+    public void ReiniciarRound()
+    {
+        foreach (GameObject estrela in estrelas)
+            Destroy(estrela);
+        foreach (GameObject esfera in esferas)
+            Destroy(esfera);
+
+        estrelas.Clear();
+        esferas.Clear();
+        timerEstrelas = timerEsferas = 0f;
+    }
+
     private void Update()
     {
         estrelas.RemoveAll(objeto => objeto == null);

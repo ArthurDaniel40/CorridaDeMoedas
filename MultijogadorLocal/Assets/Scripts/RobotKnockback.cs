@@ -54,6 +54,11 @@ namespace StarterAssets
             );
         }
 
+        public void LimparImpulso()
+        {
+            velocidadeHorizontal = Vector3.zero;
+        }
+
         public Vector3 ObterDeslocamentoHorizontal(float deltaTime)
         {
             Vector3 deslocamento = velocidadeHorizontal * deltaTime;

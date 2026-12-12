@@ -28,7 +28,15 @@ public class RobotAttack : MonoBehaviour
 
     private float proximoAtaque;
 
-    private void Awake()
+    public bool AcaoPressionada => acaoAtaque != null && acaoAtaque.WasPressedThisFrame();
+
+    public void ReiniciarRecarga()
+    {
+        proximoAtaque = 0f;
+    }
+
+    // O PlayerInput prepara a cópia das ações de cada jogador em OnEnable.
+    private void Start()
     {
         playerInput = GetComponent<PlayerInput>();
         controlador = GetComponent<ThirdPersonController>();
@@ -59,10 +67,10 @@ public class RobotAttack : MonoBehaviour
 
     private void Update()
     {
-        if (acaoAtaque == null || controlador == null)
+        if (Time.timeScale == 0f || controlador == null)
             return;
 
-        if (!acaoAtaque.WasPressedThisFrame())
+        if (!AcaoPressionada)
             return;
 
         if (Time.time < proximoAtaque)

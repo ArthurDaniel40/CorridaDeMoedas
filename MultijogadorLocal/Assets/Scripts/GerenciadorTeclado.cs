@@ -1,3 +1,4 @@
+using StarterAssets;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,22 +11,23 @@ public class GerenciadorTeclado : MonoBehaviour
         manager = GetComponent<PlayerInputManager>();
     }
 
-    void Update()
+    private void Update()
     {
-     
         if (Keyboard.current == null) return;
 
-     
-        if (Keyboard.current.digit1Key.wasPressedThisFrame && manager.playerCount < 1)
-        {
-            manager.JoinPlayer(0, -1, "Jogador1", Keyboard.current);
-            Debug.Log("Jogador 1 entrou!");
-        }
-        
-        if (Keyboard.current.digit2Key.wasPressedThisFrame && manager.playerCount < 2)
-        {
-            manager.JoinPlayer(1, -1, "Jogador2", Keyboard.current);
-            Debug.Log("Jogador 2 entrou!");
-        }
+        if (Keyboard.current.digit1Key.wasPressedThisFrame)
+            Entrar(0, "Jogador1");
+        if (Keyboard.current.digit2Key.wasPressedThisFrame)
+            Entrar(1, "Jogador2");
+    }
+
+    private void Entrar(int indice, string esquema)
+    {
+        if (PlayerInput.GetPlayerByIndex(indice) != null)
+            return;
+
+        PlayerInput jogador = manager.JoinPlayer(indice, -1, esquema, Keyboard.current);
+        if (jogador != null && jogador.TryGetComponent(out ThirdPersonController robo))
+            robo.DefinirPlayerID(indice + 1);
     }
 }

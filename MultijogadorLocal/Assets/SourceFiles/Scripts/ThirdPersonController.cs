@@ -93,6 +93,7 @@ public bool IsRespawning { get; set; } = false;
 
         // player
         private float _speed;
+        private float _bonusDeVelocidade;
         private float _animationBlend;
         private float _targetRotation = 0.0f;
         private float _rotationVelocity;
@@ -178,6 +179,9 @@ public bool IsRespawning { get; set; } = false;
 
         private void Update()
         {
+            if (Time.timeScale == 0f)
+                return;
+
             _hasAnimator = TryGetComponent(out _animator);
 
             JumpAndGravity();
@@ -517,14 +521,38 @@ public bool IsRespawning { get; set; } = false;
 
         public void AumentarVelocidade()
         {
-            MoveSpeed += 0.5f;
-            SprintSpeed += 0.5f;
+            const float ganho = 0.5f;
+            _bonusDeVelocidade += ganho;
+            MoveSpeed += ganho;
+            SprintSpeed += ganho;
 
             Debug.Log(
                 $"Jogador {PlayerId}: velocidade normal = {MoveSpeed}, " +
                 $"corrida = {SprintSpeed}"
             );
         }
+        public void ResetarBonusDeVelocidade()
+        {
+            MoveSpeed -= _bonusDeVelocidade;
+            SprintSpeed -= _bonusDeVelocidade;
+            _bonusDeVelocidade = 0f;
+        }
+
+        public void ReiniciarMovimento()
+        {
+            _speed = _animationBlend = 0f;
+            _verticalVelocity = _rotationVelocity = 0f;
+            _targetRotation = transform.eulerAngles.y;
+            _jumpTimeoutDelta = JumpTimeout;
+            _fallTimeoutDelta = FallTimeout;
+            Grounded = false;
+            if (_input != null)
+                _input.jump = false;
+            if (_robotKnockback != null)
+                _robotKnockback.LimparImpulso();
+            ResetCameraRotation(_targetRotation);
+        }
+
         public void AplicarImpulsoVertical(float impulso)
         {
             _verticalVelocity = Mathf.Max(
