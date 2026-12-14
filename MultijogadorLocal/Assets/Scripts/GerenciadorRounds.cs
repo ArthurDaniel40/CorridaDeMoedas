@@ -24,6 +24,14 @@ public class GerenciadorRounds : MonoBehaviour
     public int VitoriasJ2 { get; private set; }
     public int RoundAtual { get; private set; } = 1;
     public int VencedorDoRound { get; private set; }
+
+    private void OnEnable()
+    {
+        // Pode haver jogadores ativos antes da ativação do gerenciador.
+        foreach (var entrada in PlayerInput.all)
+            OnPlayerJoined(entrada);
+    }
+
     // O PlayerInputManager da arena usa Send Messages e índices a partir de zero.
     private void OnPlayerJoined(PlayerInput entrada)
     {
@@ -102,10 +110,12 @@ public class GerenciadorRounds : MonoBehaviour
         VencedorDoRound = 0;
         PlayerobserverManage.ResetarMoedas();
         EstrelasObserver.ResetarEstrelas();
-        coletaveis.ReiniciarRound();
+        if (coletaveis != null)
+            coletaveis.ReiniciarRound();
         jogador1.IniciarRound(inicioJ1);
         jogador2.IniciarRound(inicioJ2);
         Estado = Fase.EmJogo;
+        Debug.Log($"[Rounds] Round {RoundAtual} iniciado.", this);
         Atualizado?.Invoke();
     }
 
@@ -135,6 +145,7 @@ public class GerenciadorRounds : MonoBehaviour
         fimDoIntervalo = Time.unscaledTime + segundosEntreRounds;
         escalaAntesDaPausa = Time.timeScale;
         Time.timeScale = 0f;
+        Debug.Log($"[Rounds] J{VencedorDoRound} venceu o round {RoundAtual}. Placar: {VitoriasJ1} x {VitoriasJ2}", this);
         Atualizado?.Invoke();
     }
 
