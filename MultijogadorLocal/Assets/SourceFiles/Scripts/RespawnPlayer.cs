@@ -7,7 +7,7 @@ namespace StarterAssets
     public class RespawnPlayer : MonoBehaviour
     {
         [Tooltip("Altura abaixo da qual o robô está fora da arena.")]
-        public float yThreshold = -5f;
+        public float yThreshold = -15f;
         public CinemachineCamera vCam;
         public AudioClip respawnSound;
 

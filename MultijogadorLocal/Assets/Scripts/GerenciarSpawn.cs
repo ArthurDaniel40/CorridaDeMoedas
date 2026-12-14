@@ -8,10 +8,6 @@ public class GerenciadorSpawn : MonoBehaviour
     [SerializeField] private GameObject prefabEstrela;
     [SerializeField] private GameObject prefabEsfera;
 
-    [Header("Estrelas")]
-    [SerializeField] private float intervaloEstrelas = 8f;
-    [SerializeField] private int maxEstrelas = 3;
-
     [Header("Esferas")]
     [SerializeField] private float intervaloEsferas = 3f;
     [SerializeField] private int maxEsferas = 8;
@@ -20,11 +16,8 @@ public class GerenciadorSpawn : MonoBehaviour
     [SerializeField] private float distanciaMinima = 1f;
 
     private BoxCollider areaSpawn;
-
-    private float timerEstrelas;
     private float timerEsferas;
-
-    private List<GameObject> estrelas = new List<GameObject>();
+    
     private List<GameObject> esferas = new List<GameObject>();
 
     private void Awake()
@@ -34,31 +27,17 @@ public class GerenciadorSpawn : MonoBehaviour
 
     public void ReiniciarRound()
     {
-        foreach (GameObject estrela in estrelas)
-            Destroy(estrela);
         foreach (GameObject esfera in esferas)
             Destroy(esfera);
-
-        estrelas.Clear();
+        
         esferas.Clear();
-        timerEstrelas = timerEsferas = 0f;
     }
 
     private void Update()
     {
-        estrelas.RemoveAll(objeto => objeto == null);
         esferas.RemoveAll(objeto => objeto == null);
-
-        timerEstrelas += Time.deltaTime;
+        
         timerEsferas += Time.deltaTime;
-
-        if (timerEstrelas >= intervaloEstrelas)
-        {
-            timerEstrelas = 0f;
-
-            if (estrelas.Count < maxEstrelas)
-                Spawnar(prefabEstrela, estrelas);
-        }
 
         if (timerEsferas >= intervaloEsferas)
         {
@@ -96,11 +75,7 @@ public class GerenciadorSpawn : MonoBehaviour
             if (!PosicaoLivre(posicao))
                 continue;
 
-            GameObject novoObjeto = Instantiate(
-                prefab,
-                posicao,
-                prefab.transform.rotation
-            );
+            GameObject novoObjeto = Instantiate(prefab, posicao, prefab.transform.rotation);
 
             lista.Add(novoObjeto);
             return;
@@ -109,21 +84,9 @@ public class GerenciadorSpawn : MonoBehaviour
 
     private bool PosicaoLivre(Vector3 posicao)
     {
-        foreach (GameObject estrela in estrelas)
-        {
-            if (estrela != null &&
-                Vector3.Distance(posicao, estrela.transform.position)
-                < distanciaMinima)
-            {
-                return false;
-            }
-        }
-
         foreach (GameObject esfera in esferas)
         {
-            if (esfera != null &&
-                Vector3.Distance(posicao, esfera.transform.position)
-                < distanciaMinima)
+            if (esfera != null && Vector3.Distance(posicao, esfera.transform.position) < distanciaMinima)
             {
                 return false;
             }
