@@ -12,8 +12,6 @@ public class GerenciadorRounds : MonoBehaviour
     [SerializeField] private Transform inicioJ2;
     [SerializeField] private GerenciadorSpawn coletaveis;
     [SerializeField, Min(0.5f)] private float segundosEntreRounds = 1.8f;
-
-    public const int Meta = 5;
     private const int VitoriasParaVencer = 2;
     private RespawnPlayer jogador1;
     private RespawnPlayer jogador2;
@@ -26,7 +24,6 @@ public class GerenciadorRounds : MonoBehaviour
     public int VitoriasJ2 { get; private set; }
     public int RoundAtual { get; private set; } = 1;
     public int VencedorDoRound { get; private set; }
-
     // O PlayerInputManager da arena usa Send Messages e índices a partir de zero.
     private void OnPlayerJoined(PlayerInput entrada)
     {
@@ -38,7 +35,6 @@ public class GerenciadorRounds : MonoBehaviour
         else if (entrada.playerIndex == 1)
             jogador2 = robo;
     }
-
     private void OnPlayerLeft(PlayerInput entrada)
     {
         if (entrada.playerIndex == 0)
@@ -51,17 +47,10 @@ public class GerenciadorRounds : MonoBehaviour
         VoltarAEspera();
     }
 
-    private void OnEnable()
-    {
-        EstrelasObserver.EstrelasAtualizadas += ConferirEstrelas;
-    }
-
     private void OnDisable()
     {
-        EstrelasObserver.EstrelasAtualizadas -= ConferirEstrelas;
         VoltarAEspera();
     }
-
     private void VoltarAEspera()
     {
         RetomarTempo();
@@ -75,7 +64,6 @@ public class GerenciadorRounds : MonoBehaviour
     {
         if (jogador1 == null || jogador2 == null)
             return;
-
         if (Estado == Fase.AguardandoJogadores)
         {
             // As câmeras de tela dividida guardam seus deslocamentos em Start.
@@ -84,9 +72,15 @@ public class GerenciadorRounds : MonoBehaviour
             return;
         }
 
-        if (Estado == Fase.EmJogo || Time.unscaledTime < fimDoIntervalo)
+        if (Estado == Fase.EmJogo)
+        {
+            if (Time.timeScale > 0f)
+                ConferirQueda();
             return;
+        }
 
+        if (Time.unscaledTime < fimDoIntervalo)
+            return;
         if (Estado == Fase.Encerrada)
         {
             RetomarTempo();
@@ -101,7 +95,6 @@ public class GerenciadorRounds : MonoBehaviour
         var jogador = id == 1 ? jogador1 : jogador2;
         return jogador == null ? 0f : jogador.Carga;
     }
-
     private void IniciarRound()
     {
         RetomarTempo();
@@ -116,13 +109,22 @@ public class GerenciadorRounds : MonoBehaviour
         Atualizado?.Invoke();
     }
 
-    private void ConferirEstrelas(int id, int quantidade)
+    private void ConferirQueda()
     {
-        if (Estado != Fase.EmJogo || quantidade < Meta || (id != 1 && id != 2))
+        bool caiuJ1 = jogador1.ForaDaArena;
+        bool caiuJ2 = jogador2.ForaDaArena;
+        if (!caiuJ1 && !caiuJ2)
             return;
 
-        VencedorDoRound = id;
-        if (id == 1)
+        // Quedas no mesmo quadro repetem o round sem alterar o placar.
+        if (caiuJ1 && caiuJ2)
+        {
+            IniciarRound();
+            return;
+        }
+
+        VencedorDoRound = caiuJ1 ? 2 : 1;
+        if (VencedorDoRound == 1)
             VitoriasJ1++;
         else
             VitoriasJ2++;

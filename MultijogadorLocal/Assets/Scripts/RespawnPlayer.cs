@@ -7,10 +7,9 @@ namespace StarterAssets
     public class RespawnPlayer : MonoBehaviour
     {
         [Tooltip("Altura abaixo da qual o robô está fora da arena.")]
-        public float yThreshold = -15f;
+        public float yThreshold = -5f;
         public CinemachineCamera vCam;
         public AudioClip respawnSound;
-
         public bool Pronto => controlador != null && controlador.didStart;
         public bool ForaDaArena => transform.position.y < yThreshold;
         public float Carga => ataque == null ? 0f : ataque.Carga;
@@ -20,7 +19,6 @@ namespace StarterAssets
         private CharacterController personagem;
         private ThirdPersonController controlador;
         private RobotAttack ataque;
-
         private void Awake()
         {
             posicaoInicial = transform.position;
@@ -30,26 +28,18 @@ namespace StarterAssets
             ataque = GetComponent<RobotAttack>();
         }
 
-        private void Update()
-        {
-            if (Time.timeScale > 0f && ForaDaArena)
-            {
-                Reposicionar();
-                if (respawnSound != null)
-                    AudioSource.PlayClipAtPoint(respawnSound, transform.position);
-            }
-        }
-
         public void IniciarRound(Transform inicio)
         {
+            bool caiu = ForaDaArena;
             posicaoInicial = inicio.position;
             rotacaoInicial = inicio.rotation;
             Reposicionar();
+            if (caiu && respawnSound != null)
+                AudioSource.PlayClipAtPoint(respawnSound, transform.position);
             controlador.ResetarBonusDeVelocidade();
             if (ataque != null)
                 ataque.ReiniciarRecarga();
         }
-
         private void Reposicionar()
         {
             personagem.enabled = false;

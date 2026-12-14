@@ -11,7 +11,6 @@ public class GerenciadorVitoria : MonoBehaviour
     private GerenciadorRounds partida;
     [SerializeField] private TextMeshProUGUI[] valores;
     [SerializeField] private Slider[] barras;
-
     private void Awake()
     {
         // O Canvas em Screen Space Overlay dispensa a câmera da cena aditiva.
@@ -23,7 +22,6 @@ public class GerenciadorVitoria : MonoBehaviour
                 ouvinte.enabled = false;
         }
     }
-
     private void OnEnable()
     {
         partida = FindAnyObjectByType<GerenciadorRounds>();
@@ -33,7 +31,6 @@ public class GerenciadorVitoria : MonoBehaviour
         PlayerobserverManage.MoedasAtualizadas += AtualizarColeta;
         AtualizarInterface();
     }
-
     private void OnDisable()
     {
         if (partida != null) partida.Atualizado -= AtualizarInterface;
@@ -49,13 +46,11 @@ public class GerenciadorVitoria : MonoBehaviour
             barras[i].normalizedValue = partida.Carga(i + 1);
         }
     }
-
     private void AtualizarColeta(int id, int quantidade)
     {
         if (id < 1 || id > 2) return;
-        valores[id-1].text = $"J{id}    Estrelas {EstrelasObserver.ObterEstrelas(id)}/{GerenciadorRounds.Meta}    Moedas {PlayerobserverManage.ObterMoedas(id)}";
+        valores[id-1].text = $"J{id}    Estrelas {EstrelasObserver.ObterEstrelas(id)}    Moedas {PlayerobserverManage.ObterMoedas(id)}";
     }
-
     private void AtualizarInterface()
     {
         AtualizarColeta(1, 0);
